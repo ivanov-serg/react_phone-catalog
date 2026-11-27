@@ -1,0 +1,21 @@
+$grid-gap: 16px;
+$mobile-columns: 4;
+$tablet-columns: 12;
+$desktop-columns: 24;
+$mobile-padding: 16px;
+$tablet-padding: 24px;
+$desktop-max-width: 1136px;
+
+@mixin page-grid {
+  display: grid;
+  grid-template-columns: repeat($mobile-columns, minmax(0, 1fr));
+  gap: 0 $grid-gap;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat($tablet-columns, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: repeat($desktop-columns, minmax(0, 1fr));
+  }
+}

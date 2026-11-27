@@ -1,0 +1,147 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  height: 64px;
+
+  background-color: #fff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 128px;
+  height: 64px;
+
+  img {
+    display: block;
+    width: 80px;
+    height: 28px;
+  }
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  height: 100%;
+
+  white-space: nowrap;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 8px 0;
+
+  color: #89939a;
+  font-size: 12px;
+  font-weight: 800; // було 700
+  line-height: 11px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s;
+
+  &:hover {
+    color: #0f0f11;
+  }
+}
+
+.active {
+  color: #0f0f11;
+  border-bottom-color: #0f0f11;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: auto;
+  flex: 0 0 327px;
+  height: 64px;
+  padding: 0 24px;
+
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: 0;
+  color: #0f0f11;
+
+  > img {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 64px;
+
+    border: none;
+    border-left: 1px solid #e2e6e9;
+    background: transparent;
+
+    cursor: pointer;
+  }
+
+  img {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.burger {
+  display: none;
+
+  img {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .header {
+    height: 48px;
+    padding: 0 16px;
+    gap: 0;
+  }
+
+  .navigation,
+  .search,
+  .actions {
+    display: none;
+  }
+
+  .burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+
+    border: none;
+    border-left: 1px solid #e2e6e9;
+    background: transparent;
+
+    cursor: pointer;
+  }
+}

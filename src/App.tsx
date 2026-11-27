@@ -1,7 +1,18 @@
-import './App.scss';
+import { Route, Routes } from 'react-router-dom';
+import { Header } from './shared/Header';
+import { HomePage } from './modules/HomePage';
+import { NotFoundPage } from './modules/NotFoundPage';
+//import { DebugGrid } from './shared/DebugGrid/DebugGrid';
+export const App = () => {
+  return (
+    <>
+      <Header />
+      {/* <DebugGrid /> */}
 
-export const App = () => (
-  <div className="App">
-    <h1>Product Catalog</h1>
-  </div>
-);
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
+  );
+};

@@ -1,0 +1,46 @@
+.debugGrid {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    width: calc(100% - 32px);
+    height: 100%;
+    margin: 0 auto;
+  }
+
+  &__column {
+    background-color: rgba(255, 0, 0, 0.12);
+  }
+}
+
+@media (min-width: 640px) {
+  .debugGrid__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    width: calc(100% - 48px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .debugGrid__inner {
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    width: min(1136px, calc(100% - 48px));
+  }
+}
+
+@media (max-width: 639px) {
+  .debugGrid__column:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  .debugGrid__column:nth-child(n + 13) {
+    display: none;
+  }
+}
