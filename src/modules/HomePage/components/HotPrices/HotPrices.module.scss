@@ -1,0 +1,72 @@
+.sliderButtons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.sliderArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #b4bdc3;
+  border-radius: 48px;
+  background-color: #fff;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.hotPrices {
+  grid-column: 1 / -1;
+  margin-top: 80px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: Mont, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 41px;
+  letter-spacing: -0.01em;
+  color: #0f0f11;
+}
+
+.productsSlider {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.productsTrack {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.productSlide {
+  flex: 0 0 calc((100% - 48px) / 4);
+  scroll-snap-align: start;
+  min-width: 0;
+}

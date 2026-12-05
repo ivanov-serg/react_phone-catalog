@@ -3,11 +3,16 @@ import type { ProductItem } from '../../types/Product';
 
 type Props = {
   product: ProductItem;
+  variant?: 'default' | 'hotPrices';
 };
 
-export const ProductCard = ({ product }: Props) => {
+export const ProductCard = ({ product, variant = 'default' }: Props) => {
   return (
-    <article className={styles.productCard}>
+    <article
+      className={`${styles.productCard} ${
+        variant === 'hotPrices' ? styles.hotPrices : ''
+      }`}
+    >
       <img
         className={styles.productImage}
         src={product.image}
