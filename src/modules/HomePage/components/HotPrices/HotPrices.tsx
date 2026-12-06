@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProductCard } from '../../../../shared/ProductCard';
 import type { ProductItem } from '../../../../types/Product';
 import styles from './HotPrices.module.scss';
+import { getNewProducts } from '../../../../utils/getNewProducts';
+
 export const HotPrices = () => {
   const [products, setProducts] = useState<ProductItem[]>([]);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
@@ -9,8 +11,12 @@ export const HotPrices = () => {
 
   const sliderRef = useRef<HTMLDivElement>(null);
 
+  const newProducts = getNewProducts(products);
+
   const hotProducts = products.filter(
-    product => product.price < product.fullPrice,
+    product =>
+      product.price < product.fullPrice &&
+      !newProducts.some(newProduct => newProduct.id === product.id),
   );
 
   const updateSliderButtons = useCallback(() => {

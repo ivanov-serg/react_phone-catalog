@@ -24,8 +24,13 @@ export const ProductCard = ({ product, variant = 'default' }: Props) => {
       </div>
 
       <div className={styles.productPrice}>
-        <p className={styles.currentPrice}>${product.price}</p>
-        <p className={styles.oldPrice}>${product.fullPrice}</p>
+        <p className={styles.currentPrice}>
+          ${variant === 'hotPrices' ? product.price : product.fullPrice}
+        </p>
+
+        {variant === 'hotPrices' && (
+          <p className={styles.oldPrice}>${product.fullPrice}</p>
+        )}
       </div>
 
       <div className={styles.divider} />

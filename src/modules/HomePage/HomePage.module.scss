@@ -1,5 +1,10 @@
-
 @use '../../styles/grid' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
 
 .homePage {
   @include page-grid;
@@ -27,4 +32,12 @@
   line-height: 56px;
   letter-spacing: -0.01em;
   color: #0f0f11;
+}
+
+.sections {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  margin-top: 80px;
 }

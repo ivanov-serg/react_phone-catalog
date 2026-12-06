@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProductCard } from '../../../../shared/ProductCard';
 import type { ProductItem } from '../../../../types/Product';
 import styles from './NewModels.module.scss';
+import { getNewProducts } from '../../../../utils/getNewProducts';
 
 export const NewModels = () => {
   const [products, setProducts] = useState<ProductItem[]>([]);
@@ -68,6 +69,8 @@ export const NewModels = () => {
       .then(data => setProducts(data));
   }, []);
 
+  const newProducts = getNewProducts(products);
+
   useEffect(() => {
     const slider = sliderRef.current;
 
@@ -111,7 +114,7 @@ export const NewModels = () => {
         onScroll={updateSliderButtons}
       >
         <div className={styles.productsTrack}>
-          {products.map(product => (
+          {newProducts.map(product => (
             <div className={styles.productSlide} key={product.id}>
               <ProductCard product={product} />
             </div>

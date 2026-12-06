@@ -3,18 +3,24 @@ import { Banner } from './components/Banner';
 import { NewModels } from './components/NewModels';
 import { ShopByCategory } from './components/ShopByCategory';
 import { HotPrices } from './components/HotPrices';
+import { Footer } from './components/Footer';
 
 export const HomePage = () => {
   return (
-    <main className={styles.homePage}>
-      <h1 className={styles.title}>Welcome to Nice Gadgets store!</h1>
+    <div className={styles.page}>
+      <main className={styles.homePage}>
+        <h1 className={styles.title}>Welcome to Nice Gadgets store!</h1>
 
-      <Banner />
+        <Banner />
 
-      <NewModels />
+        <div className={styles.sections}>
+          <NewModels />
+          <ShopByCategory />
+          <HotPrices />
+        </div>
+      </main>
 
-      <ShopByCategory />
-      <HotPrices />
-    </main>
+      <Footer />
+    </div>
   );
 };
